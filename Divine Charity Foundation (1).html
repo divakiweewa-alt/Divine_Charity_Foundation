@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Divine Charity Foundation — caring, serving and building hope in our communities.">
+<title>Divine Charity Foundation</title>
+<style>
+:root{--navy:#12345a;--blue:#1d5687;--gold:#e4b64f;--bg:#ffffff;--soft:#fffaf0;--card:#ffffff;--ink:#263445;--muted:#5d6c7e;--line:#e6ebf1;--head:#ffffff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1a29;--soft:#122339;--card:#15283f;--ink:#e3ebf4;--muted:#a4b4c6;--line:#243a55;--head:#0e1a29;--navy:#cfe1f5;--blue:#7fb2e6}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1a29;--soft:#122339;--card:#15283f;--ink:#e3ebf4;--muted:#a4b4c6;--line:#243a55;--head:#0e1a29;--navy:#cfe1f5;--blue:#7fb2e6}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink);line-height:1.65}
+h1,h2,h3,.brand,.btn,nav a,label,.eyebrow,button,input,select{font-family:'Segoe UI',Arial,Helvetica,sans-serif}
+a{color:var(--blue)}
+.hidden{display:none!important}
+/* AUTH */
+#auth{min-height:100vh;display:grid;grid-template-columns:1.05fr 1fr}
+.auth-side{background:linear-gradient(150deg,#0f2c4d,#1d5687 70%,#2a6aa3);color:#fff;padding:56px 44px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.auth-side:before,.auth-side:after{content:"";position:absolute;border-radius:50%;background:#e4b64f22}
+.auth-side:before{width:320px;height:320px;right:-110px;top:-90px}.auth-side:after{width:220px;height:220px;left:-70px;bottom:-60px}
+.auth-side>*{position:relative}
+.logo{width:54px;height:54px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 3px var(--gold)}
+.auth-side h1{font-size:clamp(30px,4vw,44px);line-height:1.12;margin:22px 0 12px}
+.auth-side p{color:#dbe8f5;max-width:420px}
+.reg{margin-top:26px;display:inline-block;border:1px solid #ffffff55;border-radius:6px;padding:8px 14px;font:700 13px 'Segoe UI',Arial;color:var(--gold)}
+.auth-main{display:grid;place-items:center;padding:34px 22px;background:var(--bg)}
+.auth-box{width:100%;max-width:420px}
+.tabs{display:flex;background:var(--soft);border-radius:10px;padding:5px;margin-bottom:22px;border:1px solid var(--line)}
+.tabs button{flex:1;border:0;background:none;padding:11px;border-radius:7px;font-weight:700;font-size:15px;color:var(--muted);cursor:pointer}
+.tabs button.on{background:var(--navy);color:var(--bg)}
+.auth-box h2{margin:0 0 4px;color:var(--navy)}.sub{color:var(--muted);font-size:14px;margin:0 0 18px;font-family:'Segoe UI',Arial}
+label{display:block;font-size:13px;font-weight:700;color:var(--navy);margin:13px 0 5px}
+input,select{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);font-size:15px}
+input:focus,select:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{display:inline-block;background:var(--gold);color:#172d43;padding:13px 24px;border-radius:6px;text-decoration:none;font-weight:800;border:0;cursor:pointer;font-size:15px}
+.btn:hover{filter:brightness(1.07)}.btn.full{width:100%;margin-top:20px}
+.btn.outline{background:transparent;border:1px solid #ffffffaa;color:#fff}
+.msg{margin-top:14px;font:600 14px 'Segoe UI',Arial;border-radius:6px;padding:10px 12px}
+.msg.err{background:#fde8e8;color:#9b1c1c}.msg.ok{background:#e3f6ea;color:#14633a}
+.note{font:12px 'Segoe UI',Arial;color:var(--muted);margin-top:16px;text-align:center}
+.check{display:flex;gap:9px;align-items:flex-start;font:13px 'Segoe UI',Arial;color:var(--muted);margin-top:14px}.check input{width:auto;margin-top:3px}
+/* SITE */
+header{background:var(--head);position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line);box-shadow:0 2px 12px #102a4410}
+.nav{max-width:1100px;margin:auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--navy);font-weight:800;text-decoration:none;line-height:1.1}
+.brand .logo{width:42px;height:42px;box-shadow:0 0 0 2px var(--gold)}
+.brand small{display:block;font-size:10px;letter-spacing:2.5px;color:var(--muted);margin-top:3px}
+nav{display:flex;gap:20px;align-items:center}
+nav a{color:var(--navy);text-decoration:none;font-size:14px;font-weight:700}nav a:hover{color:var(--blue)}
+.out{border:1px solid var(--line);background:none;color:var(--navy);padding:8px 14px;border-radius:6px;font-weight:700;cursor:pointer;font-size:13px}
+.menu{display:none;border:0;background:none;color:var(--navy);font-size:26px;cursor:pointer}
+.regbar{background:var(--soft);color:var(--navy);text-align:center;padding:9px 18px;font:700 13px 'Segoe UI',Arial;border-bottom:1px solid var(--line)}
+.hero{background:linear-gradient(120deg,#0f2c4d,#1d5687 65%,#2c6ca8);color:#fff;padding:96px 22px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:#e4b64f1f;right:-120px;top:-120px}
+.hero-in{max-width:1100px;margin:auto;position:relative}
+.eyebrow{color:var(--gold);font-size:13px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
+.hero h1{max-width:680px;font-size:clamp(36px,6vw,62px);line-height:1.08;margin:14px 0}
+.hero p{max-width:580px;color:#e8f1fa;font-size:18px}
+.hero .btn{margin:10px 10px 0 0}
+section{padding:72px 22px}.wrap{max-width:1100px;margin:auto}
+.title{text-align:center;max-width:700px;margin:0 auto 38px}
+.title span,.lbl{color:var(--blue);font:800 12px 'Segoe UI',Arial;letter-spacing:2px;text-transform:uppercase}
+h2{color:var(--navy);font-size:clamp(27px,4vw,37px);line-height:1.2;margin:8px 0 12px}
+.title p,.about p{color:var(--muted)}
+.soft{background:var(--soft)}
+.grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:42px;align-items:center}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px;box-shadow:0 8px 24px #102a4410}
+.card h3{color:var(--navy);margin:12px 0 6px}.card p{color:var(--muted);margin:0}
+.ico{width:50px;height:50px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-size:23px}
+.panel{background:linear-gradient(150deg,#12345a,#1d5687);color:#fff;border-radius:14px;padding:32px;box-shadow:0 14px 34px #102a4433}
+.panel h3{margin:0 0 8px;color:var(--gold);font-family:'Segoe UI',Arial}.panel p{color:#e1ecf7;margin:0 0 14px}
+.facts{list-style:none;margin:0;padding:0;font:14px 'Segoe UI',Arial}
+.facts li{padding:10px 0;border-top:1px solid #ffffff2a;display:flex;justify-content:space-between;gap:12px}.facts b{color:var(--gold)}
+.steps{counter-reset:s}.steps .card{position:relative;padding-top:42px}
+.steps .card:before{counter-increment:s;content:counter(s);position:absolute;top:-16px;left:24px;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#172d43;display:grid;place-items:center;font:800 16px 'Segoe UI',Arial}
+.quote{background:var(--navy);color:#fff;text-align:center}
+.quote blockquote{margin:0 auto;max-width:760px;font-size:clamp(21px,3vw,28px);font-style:italic;line-height:1.45}
+.quote cite{display:block;margin-top:16px;color:var(--gold);font:700 14px 'Segoe UI',Arial;font-style:normal}
+.cta{background:linear-gradient(120deg,#0f2c4d,#1d5687);color:#fff;text-align:center}.cta h2{color:#fff}.cta p{color:#dce8f3;max-width:640px;margin:0 auto 14px}
+.contact-box{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:26px}.contact-box h3{color:var(--navy);margin-top:0}
+footer{background:#0b223b;color:#dce5ee;padding:28px 22px;text-align:center;font:13px/1.8 'Segoe UI',Arial}footer strong{color:var(--gold)}
+@media (max-width:820px){
+#auth{grid-template-columns:1fr}.auth-side{padding:36px 24px}
+.menu{display:block}
+nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--head);padding:18px 22px;flex-direction:column;align-items:flex-start;box-shadow:0 8px 12px #102a4415;border-bottom:1px solid var(--line)}
+nav.open{display:flex}
+.grid2,.grid3{grid-template-columns:1fr}.hero{padding:72px 22px}.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- SIGN IN / SIGN UP GATE -->
+<div id="auth">
+  <div class="auth-side">
+    <div class="logo"><svg width="30" height="30" viewBox="0 0 24 24" fill="#e4b64f"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 2.8 5 6.3 5c2.1 0 3.7 1.2 5.7 3.3C14 6.2 15.600 5 17.700 5c3.500 0 5.300 3.600 3.900 6.800C19.500 16.400 12 21 12 21z"/></svg></div>
+    <h1>Divine Charity Foundation</h1>
+    <p>Small acts of kindness can change lives. Create an account to join our community of volunteers, donors and friends, or sign in to continue.</p>
+    <div class="reg">Registration No. BAIT/26D/U/A0933</div>
+  </div>
+  <div class="auth-main">
+    <div class="auth-box">
+      <div class="tabs" role="tablist">
+        <button id="tabIn" class="on" role="tab" onclick="showTab('in')">Sign In</button>
+        <button id="tabUp" role="tab" onclick="showTab('up')">Sign Up</button>
+      </div>
+
+      <form id="formIn" onsubmit="return signIn(event)">
+        <h2>Welcome back</h2><p class="sub">Sign in to enter the Foundation’s website.</p>
+        <label for="inEmail">Email address</label><input id="inEmail" type="email" autocomplete="email" required>
+        <label for="inPass">Password</label><input id="inPass" type="password" autocomplete="current-password" required>
+        <button class="btn full" type="submit">Sign In</button>
+        <p class="note">New here? <a href="#" onclick="showTab('up');return false">Create an account</a></p>
+      </form>
+
+      <form id="formUp" class="hidden" onsubmit="return signUp(event)">
+        <h2>Register with us</h2><p class="sub">Join Divine Charity Foundation in a minute.</p>
+        <label for="upName">Full name</label><input id="upName" autocomplete="name" required>
+        <div class="row">
+          <div><label for="upEmail">Email</label><input id="upEmail" type="email" autocomplete="email" required></div>
+          <div><label for="upPhone">Phone</label><input id="upPhone" type="tel" autocomplete="tel"></div>
+        </div>
+        <label for="upRole">I want to join as</label>
+        <select id="upRole"><option>Volunteer</option><option>Donor / Supporter</option><option>Community Partner</option><option>Friend of the Foundation</option></select>
+        <div class="row">
+          <div><label for="upPass">Password</label><input id="upPass" type="password" minlength="6" autocomplete="new-password" required></div>
+          <div><label for="upPass2">Confirm</label><input id="upPass2" type="password" minlength="6" autocomplete="new-password" required></div>
+        </div>
+        <label class="check"><input id="upAgree" type="checkbox" required> I agree to be contacted by the Foundation about its work and to treat everyone with respect and dignity.</label>
+        <button class="btn full" type="submit">Create Account</button>
+        <p class="note">Already registered? <a href="#" onclick="showTab('in');return false">Sign in</a></p>
+      </form>
+      <div id="msg" class="msg hidden" role="alert"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN WEBSITE -->
+<div id="site" class="hidden">
+  <header>
+    <div class="nav">
+      <a class="brand" href="#home"><span class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="#12345a"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 2.8 5 6.3 5c2.1 0 3.7 1.2 5.7 3.3C14 6.2 15.600 5 17.700 5c3.500 0 5.300 3.600 3.900 6.800C19.500 16.400 12 21 12 21z"/></svg></span><span>DIVINE CHARITY<small>FOUNDATION</small></span></a>
+      <button class="menu" aria-label="Open navigation" aria-expanded="false" onclick="toggleMenu()">☰</button>
+      <nav id="navigation">
+        <a href="#home" onclick="closeMenu()">Home</a>
+        <a href="#about" onclick="closeMenu()">About Us</a>
+        <a href="#work" onclick="closeMenu()">Our Work</a>
+        <a href="#involved" onclick="closeMenu()">Get Involved</a>
+        <a href="#contact" onclick="closeMenu()">Contact</a>
+        <button class="out" onclick="signOut()">Sign Out</button>
+      </nav>
+    </div>
+  </header>
+  <div class="regbar">Registered Charity Initiative · Registration Number: <span style="color:var(--blue)">BAIT/26D/U/A0933</span></div>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-in">
+        <div class="eyebrow">Compassion • Service • Hope</div>
+        <h1>Small acts of kindness can change lives.</h1>
+        <p id="welcome">Welcome to Divine Charity Foundation. We believe every person deserves care, dignity and an opportunity for a brighter future.</p>
+        <a class="btn" href="#about">Learn About Us</a>
+        <a class="btn outline" href="#involved">Get Involved</a>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap grid2">
+        <div class="about">
+          <span class="lbl">About Us</span>
+          <h2>Serving people. Sharing hope.</h2>
+          <p>Divine Charity Foundation is a registered, community-focused charity initiative built on compassion and the desire to make a positive difference in people’s lives.</p>
+          <p>The Foundation was founded and is led by <strong>Nassolo Divine</strong>, who believes that when communities care for one another, no one is left behind. We work to support people facing hardship, encourage a culture of kindness and open doors to opportunity — especially through education and wellbeing.</p>
+          <p>We are transparent about who we are: our registration number is displayed on every page, and we welcome questions from the people we serve, our supporters and our partners.</p>
+        </div>
+        <div class="panel">
+          <h3>At a glance</h3>
+          <p>A caring initiative with a simple promise: to serve with honesty and love.</p>
+          <ul class="facts">
+            <li><span>Name</span><b>Divine Charity Foundation</b></li>
+            <li><span>Founder</span><b>Nassolo Divine</b></li>
+            <li><span>Registration</span><b>BAIT/26D/U/A0933</b></li>
+            <li><span>Focus</span><b>Care · Education · Wellbeing</b></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="soft">
+      <div class="wrap">
+        <div class="title"><span>Our Foundation</span><h2>Mission, vision &amp; values</h2></div>
+        <div class="grid3">
+          <article class="card"><div class="ico">◎</div><h3>Our Mission</h3><p>To serve people in need with compassion, dignity and practical support, and to inspire others to do the same.</p></article>
+          <article class="card"><div class="ico">✦</div><h3>Our Vision</h3><p>A caring, united community where every person has the chance to learn, grow and live with hope.</p></article>
+          <article class="card"><div class="ico">♡</div><h3>Our Values</h3><p>Compassion, integrity, respect, accountability and service — in everything we do, big or small.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="wrap">
+        <div class="title"><span>What We Stand For</span><h2>Our focus areas</h2><p>Our work is guided by care, respect and a commitment to strengthening communities.</p></div>
+        <div class="grid3">
+          <article class="card"><div class="ico">♡</div><h3>Community Care</h3><p>Encouraging kindness, inclusion and support for people who need a helping hand.</p></article>
+          <article class="card"><div class="ico">✎</div><h3>Education Support</h3><p>Promoting learning and opportunities that help individuals build a brighter future.</p></article>
+          <article class="card"><div class="ico">✚</div><h3>Wellbeing</h3><p>Supporting healthier, safer and more caring communities through charitable action.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote">
+      <div class="wrap"><blockquote>“No act of kindness, however small, is ever wasted.”</blockquote><cite>— Aesop</cite></div>
+    </section>
+
+    <section id="involved">
+      <div class="wrap">
+        <div class="title"><span>Be Part of the Change</span><h2>How you can get involved</h2><p>There is a place for everyone in our community.</p></div>
+        <div class="grid3 steps">
+          <article class="card"><h3>Volunteer</h3><p>Give your time and skills to support our outreach and community activities.</p></article>
+          <article class="card"><h3>Support</h3><p>Contribute resources or encouragement that help us reach more people in need.</p></article>
+          <article class="card"><h3>Partner</h3><p>Organisations, schools and groups can work with us to widen our impact.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="wrap"><span class="eyebrow">Together</span><h2>Together, we can make a difference.</h2>
+        <p>Your time, encouragement and support can help build a more caring community.</p>
+        <a class="btn" href="#contact">Join Us</a></div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="title"><span>Get In Touch</span><h2>We would love to hear from you.</h2><p>Contact the foundation to ask a question, volunteer or learn more about our work.</p></div>
+        <div class="grid2" style="grid-template-columns:1fr 1fr;gap:24px">
+          <div class="contact-box"><h3>Contact Information</h3>
+            <p><strong>Email:</strong> <a href="mailto:info@divinecharityfoundation.org">info@divinecharityfoundation.org</a></p>
+            <p><strong>Phone:</strong> Add your phone number</p>
+            <p><strong>Location:</strong> Add your town or address</p></div>
+          <div class="contact-box"><h3>Our Message</h3>
+            <p>Every contribution of time, care or resources can help create positive change. Thank you for standing with our community.</p>
+            <a class="btn" href="mailto:info@divinecharityfoundation.org?subject=Divine%20Charity%20Foundation">Send Us an Email</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>DIVINE CHARITY FOUNDATION</strong><br>
+    Founder: Nassolo Divine · Registration Number: BAIT/26D/U/A0933<br>
+    Caring today. Building hope for tomorrow.<br>
+    © <span id="year"></span> Divine Charity Foundation. All rights reserved.
+  </footer>
+</div>
+
+<script>
+var KEY_USERS='dcf_users', KEY_SESSION='dcf_session';
+function store(op,k,v){try{if(op==='get')return localStorage.getItem(k);if(op==='set')localStorage.setItem(k,v);if(op==='del')localStorage.removeItem(k);return true}catch(e){return op==='get'?null:false}}
+var mem={users:{},session:null}; // fallback if storage is blocked
+function getUsers(){var r=store('get',KEY_USERS);if(r){try{return JSON.parse(r)}catch(e){}}return mem.users}
+function saveUsers(u){mem.users=u;store('set',KEY_USERS,JSON.stringify(u))}
+async function hash(t){
+  try{var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('dcf::'+t));
+    return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
+  catch(e){return btoa(unescape(encodeURIComponent('dcf::'+t)))}
+}
+function msg(t,ok){var m=document.getElementById('msg');m.textContent=t;m.className='msg '+(ok?'ok':'err');}
+function clearMsg(){document.getElementById('msg').className='msg hidden'}
+function showTab(w){
+  clearMsg();
+  document.getElementById('formIn').classList.toggle('hidden',w!=='in');
+  document.getElementById('formUp').classList.toggle('hidden',w!=='up');
+  document.getElementById('tabIn').classList.toggle('on',w==='in');
+  document.getElementById('tabUp').classList.toggle('on',w==='up');
+}
+async function signUp(e){
+  e.preventDefault();
+  var name=document.getElementById('upName').value.trim(),
+      email=document.getElementById('upEmail').value.trim().toLowerCase(),
+      phone=document.getElementById('upPhone').value.trim(),
+      role=document.getElementById('upRole').value,
+      p1=document.getElementById('upPass').value,p2=document.getElementById('upPass2').value;
+  if(name.length<2)return msg('Please enter your full name.'),false;
+  if(p1.length<6)return msg('Password must be at least 6 characters.'),false;
+  if(p1!==p2)return msg('Passwords do not match.'),false;
+  var users=getUsers();
+  if(users[email])return msg('An account with this email already exists. Please sign in.'),false;
+  users[email]={name:name,phone:phone,role:role,pass:await hash(p1),joined:new Date().toISOString()};
+  saveUsers(users);
+  msg('Account created! Taking you to the website…',true);
+  setTimeout(function(){enter(email,name)},700);
+  return false;
+}
+async function signIn(e){
+  e.preventDefault();
+  var email=document.getElementById('inEmail').value.trim().toLowerCase(),
+      pass=document.getElementById('inPass').value,
+      u=getUsers()[email];
+  if(!u)return msg('No account found for this email. Please sign up first.'),false;
+  if(u.pass!==await hash(pass))return msg('Incorrect password. Please try again.'),false;
+  enter(email,u.name);return false;
+}
+function enter(email,name){
+  mem.session={email:email,name:name};
+  store('set',KEY_SESSION,JSON.stringify(mem.session));
+  show(name);
+}
+function show(name){
+  document.getElementById('auth').classList.add('hidden');
+  document.getElementById('site').classList.remove('hidden');
+  var first=(name||'').split(' ')[0];
+  document.getElementById('welcome').textContent='Welcome, '+first+'! We believe every person deserves care, dignity and an opportunity for a brighter future.';
+  window.scrollTo(0,0);
+}
+function signOut(){
+  mem.session=null;store('del',KEY_SESSION);
+  document.getElementById('site').classList.add('hidden');
+  document.getElementById('auth').classList.remove('hidden');
+  document.getElementById('formIn').reset();showTab('in');closeMenu();window.scrollTo(0,0);
+}
+function toggleMenu(){var n=document.getElementById('navigation');n.classList.toggle('open');document.querySelector('.menu').setAttribute('aria-expanded',n.classList.contains('open'))}
+function closeMenu(){document.getElementById('navigation').classList.remove('open');document.querySelector('.menu').setAttribute('aria-expanded','false')}
+document.getElementById('year').textContent=new Date().getFullYear();
+(function(){var s=store('get',KEY_SESSION);if(s){try{var o=JSON.parse(s);if(o&&o.name&&getUsers()[o.email]){mem.session=o;show(o.name)}}catch(e){}}})();
+</script>
+</body>
+</html>
